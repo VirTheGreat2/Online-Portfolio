@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { brand } from "@/lib/brand";
 import "./globals.css";
 
 const inter = Inter({
@@ -13,8 +14,27 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Virgilio Flor E. Guaño | Full-Stack Web Developer",
-  description: "Experienced Full-Stack Web Developer creating high-impact websites, web applications, and business systems.",
+  title: "VTG",
+  description: `${brand.name} is a web development studio creating high-impact websites, web applications, and business systems.`,
+  metadataBase: new URL("https://vtgtechph.com"),
+  icons: {
+    icon: brand.tab_logo_url,
+    shortcut: brand.tab_logo_url,
+    apple: brand.tab_logo_url,
+  },
+  openGraph: {
+    title: "VTG",
+    description: `${brand.name} is a web development studio creating high-impact websites, web applications, and business systems.`,
+    url: "https://vtgtechph.com",
+    siteName: brand.name,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "VTG",
+    description: `${brand.name} is a web development studio creating high-impact websites, web applications, and business systems.`,
+  },
 };
 
 export default function RootLayout({

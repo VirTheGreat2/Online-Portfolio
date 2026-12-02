@@ -6,17 +6,17 @@ import ThreeDCard from "@/components/ThreeDCard";
 import Scroll3DReveal from "@/components/Scroll3DReveal";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import GeometricBackground from "@/components/GeometricBackground";
-import { 
-  Mail, 
-  Sparkles, 
-  Code2, 
-  Terminal, 
-  Layers, 
-  Cpu, 
-  ArrowUpRight, 
-  FolderGit2,
+import { brand } from "@/lib/brand";
+import {
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  Code2,
   Globe,
-  ShieldCheck
+  LayoutDashboard,
+  LifeBuoy,
+  Mail,
+  Workflow,
 } from "lucide-react";
 
 function GithubIcon({ className = "w-5 h-5" }: { className?: string }) {
@@ -38,198 +38,159 @@ function LinkedinIcon({ className = "w-5 h-5" }: { className?: string }) {
   );
 }
 
+function SectionHeading({ title, text }: { title: string; text?: string }) {
+  return (
+    <div className="max-w-2xl space-y-3">
+      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">{title}</h2>
+      {text && <p className="text-neutral-400 text-base leading-relaxed">{text}</p>}
+    </div>
+  );
+}
+
 export const revalidate = 0;
 
-export default function Portfolio() {
-  const profile = {
-    full_name: "Virgilio Flor E. Guaño",
-    headline: "Experienced Full-stack Web Developer | Websites & Business Applications",
-    short_bio: "I build high-performance websites, dynamic web applications, and custom software systems designed to solve real business problems and empower growth.",
-    github_url: "https://github.com/VirTheGreat2",
-    linkedin_url: "https://www.linkedin.com/in/virgilio-flor-gua%C3%B1o-498860453/",
-    contact_email: "virgilio.guano@example.com",
-    avatar_url: "/avatar.png"
-  };
+const nav = [
+  { label: "Services", href: "#services" },
+  { label: "Work", href: "#work" },
+  { label: "Process", href: "#process" },
+  { label: "FAQ", href: "#faq" },
+];
 
-  const projects = [
-    {
-      id: "1",
-      title: "Enterprise Inventory & Operations System",
-      description: "A comprehensive web-based business management system designed to track inventory levels, manage suppliers, and automate daily operational workflows with real-time analytics.",
-      status_text: "Business Application",
-      live_url: "https://example.com",
-      image_url: ""
-    },
-    {
-      id: "2",
-      title: "Modern E-Commerce Storefront & CMS",
-      description: "A high-performance online store featuring lightning-fast product search, seamless checkout integration, responsive catalog grid, and an intuitive customer management interface.",
-      status_text: "Custom Website",
-      live_url: "https://example.com",
-      image_url: ""
-    },
-    {
-      id: "3",
-      title: "Workflow Automation Dashboard",
-      description: "An automated business dashboard built to streamline repetitive administrative tasks, generate automated client reports, and centralize business communications.",
-      status_text: "Business Automation",
-      live_url: "https://example.com",
-      image_url: ""
-    }
-  ];
+const promises = [
+  "Clear scope and written quote before work begins",
+  "You own the code, content, and accounts",
+  "Support and updates available after launch",
+];
 
-  const fullName = profile.full_name;
-  const headline = profile.headline;
+const services = [
+  { icon: Globe, title: "Custom websites", text: "Fast, responsive websites tailored to your business and your customers." },
+  { icon: LayoutDashboard, title: "Business applications", text: "Practical tools for managing customers, inventory, and daily operations." },
+  { icon: Workflow, title: "Business automation", text: "Reliable workflows that replace repetitive admin work and reporting." },
+  { icon: LifeBuoy, title: "Maintenance and support", text: "Hosting, updates, and fixes so your site and systems stay healthy." },
+];
 
+const steps = [
+  { title: "Discover", text: "We learn your goals, users, and constraints, then agree on scope and price." },
+  { title: "Design", text: "You review layouts and visual direction before any code is written." },
+  { title: "Build", text: "Development in short cycles, with a working preview you can test along the way." },
+  { title: "Launch and support", text: "Deployment, handover, and ongoing maintenance when you need it." },
+];
+
+const projects = [
+  {
+    id: "1",
+    title: "Enterprise Inventory & Operations System",
+    description: "A web-based management system that tracks inventory, manages suppliers, and automates daily workflows with real-time analytics.",
+    category: "Business application",
+    live_url: "https://example.com",
+  },
+  {
+    id: "2",
+    title: "E-Commerce Storefront & CMS",
+    description: "A high-performance online store with fast product search, integrated checkout, and a simple customer management interface.",
+    category: "Custom website",
+    live_url: "https://example.com",
+  },
+  {
+    id: "3",
+    title: "Workflow Automation Dashboard",
+    description: "A business dashboard that streamlines repetitive admin tasks, generates client reports, and centralizes communications.",
+    category: "Business automation",
+    live_url: "https://example.com",
+  },
+];
+
+const faqs = [
+  { q: "How much does a project cost?", a: "Pricing depends on scope. After a short discovery call you receive a written quote with deliverables and a timeline." },
+  { q: "How long does a project take?", a: "Most websites take a few weeks. Larger business applications are planned in phases, and your quote includes the schedule." },
+  { q: "Do I own the website and its code?", a: "Yes. When the project is complete, the source code, content, and accounts are handed over to you." },
+  { q: "Do you offer support after launch?", a: "Yes. Maintenance plans cover updates, backups, monitoring, and small changes." },
+];
+
+export default function Home() {
   return (
     <ParallaxWrapper>
       <GeometricBackground />
       <ScrollIndicator />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 relative overflow-x-hidden" suppressHydrationWarning>
+        <header className="flex items-center justify-between gap-4 relative z-30">
+          <Link href="/" className="flex items-center gap-3" aria-label={`${brand.name} home`}>
+            <span className="w-9 h-9 rounded-xl overflow-hidden bg-black flex items-center justify-center border border-red-400/40 shrink-0 relative">
+              <Image src="/logo.jpg" alt={brand.name} fill className="object-cover" sizes="36px" />
+            </span>
+            <span className="text-white font-extrabold tracking-tight text-lg">{brand.name}</span>
+          </Link>
+          <nav className="hidden md:flex items-center gap-8 text-sm text-neutral-300" aria-label="Main">
+            {nav.map((item) => (
+              <a key={item.href} href={item.href} className="hover:text-white transition-colors">
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <a
+            href="#contact"
+            className="px-4 min-h-[44px] rounded-xl border border-red-500/40 bg-black/80 hover:bg-red-950/40 text-white text-sm font-semibold transition-colors flex items-center"
+          >
+            Start a project
+          </a>
+        </header>
+
         <main className="space-y-20 sm:space-y-28 lg:space-y-36" suppressHydrationWarning>
-          
           <Scroll3DReveal direction="up">
-            <section className="flex flex-col items-center text-center max-w-4xl mx-auto relative pt-28 sm:pt-40 lg:pt-52" suppressHydrationWarning>
+            <section className="flex flex-col items-center text-center max-w-4xl mx-auto relative pt-16 sm:pt-24 lg:pt-32">
               <div className="absolute top-[30%] sm:top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[200px] sm:w-[500px] sm:h-[300px] bg-red-600/10 rounded-full blur-[70px] sm:blur-[100px] pointer-events-none" />
 
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.15] mb-6 sm:mb-8">
-                Building Modern Websites &{" "}
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.1] mb-6">
+                Websites &{" "}
                 <span className="gradient-text-red drop-shadow-[0_0_20px_rgba(239,68,68,0.4)] inline">
-                  Web Applications.
-                </span>
+                  Web Applications,
+                </span>{" "}
+                built and supported end to end.
               </h1>
+              <p className="text-neutral-300 text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
+                {brand.name} is a web development studio for growing businesses. We plan, build, and maintain the websites, web apps, and automations behind your daily operations.
+              </p>
 
-              <div className="grid grid-cols-[1fr_auto] gap-3 w-full max-w-md mb-10 md:mb-12 md:flex md:flex-row md:items-center md:justify-center md:gap-4 md:w-auto md:max-w-none">
-                <a
-                  href="#projects"
-                  className="col-span-2 px-5 sm:px-8 py-4 min-h-[44px] rounded-xl bg-gradient-to-r from-red-600 via-red-500 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold text-xs sm:text-sm tracking-wide shadow-[0_0_25px_rgba(239,68,68,0.4)] hover:shadow-[0_0_40px_rgba(239,68,68,0.6)] transition-all flex items-center justify-center gap-2 group border border-red-400/40 cursor-pointer"
-                >
-                  <span>VIEW MY PREVIOUS PROJECTS</span>
-                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform shrink-0" />
-                </a>
-
+              <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto mb-12">
                 <a
                   href="#contact"
-                  className="px-5 sm:px-8 py-3.5 sm:py-4 min-h-[44px] rounded-xl bg-black/80 hover:bg-red-950/40 text-neutral-200 hover:text-white border border-red-500/35 hover:border-red-500/70 font-semibold text-xs sm:text-sm transition-all backdrop-blur-md shadow-[0_0_15px_rgba(0,0,0,0.8)] text-center cursor-pointer flex items-center justify-center"
+                  className="px-8 py-4 min-h-[44px] rounded-xl bg-gradient-to-r from-red-600 via-red-500 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold text-sm shadow-[0_0_25px_rgba(239,68,68,0.4)] transition-all flex items-center justify-center border border-red-400/40"
                 >
-                  GET IN TOUCH
+                  Start a project
                 </a>
-
-                <div className="flex items-center gap-2 md:ml-2">
-                  {profile.github_url && (
-                    <a
-                      href={profile.github_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-black/80 hover:bg-red-950/40 text-neutral-300 hover:text-red-400 border border-red-500/35 hover:border-red-500/70 transition-all shadow-[0_0_15px_rgba(0,0,0,0.8)] flex items-center justify-center cursor-pointer"
-                      aria-label="GitHub Profile"
-                    >
-                      <GithubIcon className="w-5 h-5" />
-                    </a>
-                  )}
-                  {profile.linkedin_url && (
-                    <a
-                      href={profile.linkedin_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-black/80 hover:bg-red-950/40 text-neutral-300 hover:text-red-400 border border-red-500/35 hover:border-red-500/70 transition-all shadow-[0_0_15px_rgba(0,0,0,0.8)] flex items-center justify-center cursor-pointer"
-                      aria-label="LinkedIn Profile"
-                    >
-                      <LinkedinIcon className="w-5 h-5" />
-                    </a>
-                  )}
-                </div>
+                <a
+                  href="#work"
+                  className="px-8 py-4 min-h-[44px] rounded-xl bg-black/80 hover:bg-red-950/40 text-neutral-200 hover:text-white border border-red-500/35 hover:border-red-500/70 font-semibold text-sm transition-all backdrop-blur-md flex items-center justify-center"
+                >
+                  See our work
+                </a>
               </div>
 
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 w-full max-w-5xl text-left">
-                <div className="p-3.5 sm:p-4 rounded-2xl bg-black/90 border border-red-500/25 flex flex-col justify-center">
-                  <div className="text-red-500 font-mono text-[13px] sm:text-base font-bold tracking-tight leading-snug mb-1.5">Custom Websites</div>
-                  <div className="text-neutral-400 text-xs leading-relaxed">Modern websites tailored to your business and your customers.</div>
-                </div>
-                <div className="p-3.5 sm:p-4 rounded-2xl bg-black/90 border border-red-500/25 flex flex-col justify-center">
-                  <div className="text-red-500 font-mono text-[13px] sm:text-base font-bold tracking-tight leading-snug mb-1.5">Business Applications</div>
-                  <div className="text-neutral-400 text-xs leading-relaxed">Practical tools to manage customers, operations, and daily tasks.</div>
-                </div>
-                <div className="p-3.5 sm:p-4 rounded-2xl bg-black/90 border border-red-500/25 flex flex-col justify-center">
-                  <div className="text-red-500 font-mono text-[13px] sm:text-base font-bold tracking-tight leading-snug mb-1.5">User-Friendly Systems</div>
-                  <div className="text-neutral-400 text-xs leading-relaxed">Simple, intuitive websites and systems that are easy to use.</div>
-                </div>
-                <div className="p-3.5 sm:p-4 rounded-2xl bg-black/90 border border-red-500/25 flex flex-col justify-center">
-                  <div className="text-red-500 font-mono text-[13px] sm:text-base font-bold tracking-tight leading-snug mb-1.5">Business Automation</div>
-                  <div className="text-neutral-400 text-xs leading-relaxed">Reduce repetitive tasks and make everyday workflows easier.</div>
-                </div>
-              </div>
+              <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-8 w-full text-left">
+                {promises.map((p) => (
+                  <li key={p} className="flex items-start gap-2.5 text-sm text-neutral-300 leading-relaxed">
+                    <Check className="w-4 h-4 mt-0.5 text-red-500 shrink-0" />
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
             </section>
           </Scroll3DReveal>
 
           <Scroll3DReveal direction="up">
-            <section id="about" className="max-w-5xl mx-auto relative z-10 scroll-mt-28" suppressHydrationWarning>
-              <div className="rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-12 relative overflow-hidden bg-black/90 border border-red-500/35 shadow-[0_0_30px_rgba(0,0,0,0.8)]">
-                <div className="absolute -top-24 -right-24 w-72 h-72 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
-
-                <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 lg:gap-12 items-center lg:items-start relative z-10">
-                  <div className="relative group/avatar shrink-0">
-                    <div className="relative w-32 h-32 sm:w-40 sm:h-40 lg:w-48 lg:h-48 rounded-2xl overflow-hidden ring-2 ring-red-500/50 ring-offset-4 ring-offset-black shadow-[0_0_20px_rgba(239,68,68,0.3)]">
-                      {profile.avatar_url ? (
-                        <Image
-                          src={profile.avatar_url}
-                          alt={fullName}
-                          fill
-                          sizes="192px"
-                          className="object-cover group-hover/avatar:scale-105 transition-transform duration-500"
-                          priority
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-red-950 via-black to-neutral-950 flex flex-col items-center justify-center text-red-500">
-                          <span className="text-4xl sm:text-5xl font-black tracking-widest">{fullName.charAt(0)}</span>
-                          <span className="text-[10px] font-mono text-neutral-400 mt-2">DEVELOPER PORTRAIT</span>
-                        </div>
-                      )}
+            <section id="services" className="scroll-mt-28 grid lg:grid-cols-[1fr_1.6fr] gap-8 lg:gap-16 relative z-10">
+              <SectionHeading title="What we build" text="From a first website to the systems that run your operations." />
+              <div className="divide-y divide-red-500/20 border-y border-red-500/20">
+                {services.map(({ icon: Icon, title, text }) => (
+                  <div key={title} className="flex gap-4 py-6">
+                    <Icon className="w-6 h-6 text-red-500 shrink-0 mt-0.5" />
+                    <div>
+                      <h3 className="text-lg font-bold text-white mb-1">{title}</h3>
+                      <p className="text-neutral-400 text-sm leading-relaxed">{text}</p>
                     </div>
                   </div>
-
-                  <div className="w-full min-w-0 flex-1 space-y-5 sm:space-y-6 text-center lg:text-left">
-                    <div className="space-y-3">
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-red-500/40 text-red-400 text-[11px] sm:text-xs font-mono uppercase tracking-widest">
-                        <Sparkles className="w-3.5 h-3.5 text-red-500 shrink-0" />
-                        <span>ABOUT THE DEVELOPER</span>
-                      </div>
-                      <h2 className="text-[22px] sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
-                        {fullName}
-                      </h2>
-                      <p className="text-neutral-300 text-sm leading-relaxed">
-                        {profile.short_bio}
-                      </p>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 text-left">
-                      <div className="p-3.5 rounded-2xl bg-black/60 border border-red-500/25">
-                        <div className="flex items-center gap-2 text-red-400 mb-1">
-                          <Code2 className="w-4 h-4 shrink-0" />
-                          <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">Core Expertise</span>
-                        </div>
-                        <p className="text-sm font-bold text-white">Full-Stack Web Dev</p>
-                      </div>
-
-                      <div className="p-3.5 rounded-2xl bg-black/60 border border-red-500/25">
-                        <div className="flex items-center gap-2 text-red-400 mb-1">
-                          <Cpu className="w-4 h-4 shrink-0" />
-                          <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">Specialization</span>
-                        </div>
-                        <p className="text-sm font-bold text-white">Web Apps & Systems</p>
-                      </div>
-
-                      <div className="p-3.5 rounded-2xl bg-black/60 border border-red-500/25">
-                        <div className="flex items-center gap-2 text-red-400 mb-1">
-                          <ShieldCheck className="w-4 h-4 shrink-0" />
-                          <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">Quality</span>
-                        </div>
-                        <p className="text-sm font-bold text-white">Clean & Scalable Code</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
             </section>
           </Scroll3DReveal>
@@ -239,56 +200,32 @@ export default function Portfolio() {
           </Scroll3DReveal>
 
           <Scroll3DReveal direction="up">
-            <section id="projects" className="space-y-6 sm:space-y-8 relative z-10 scroll-mt-28 group/projects" suppressHydrationWarning>
-              <div className="flex flex-row items-end justify-between gap-4 border-b border-red-500/25 pb-4 sm:pb-6">
-                <div>
-                  <div className="flex items-center gap-2 text-red-500 font-mono text-xs uppercase tracking-widest mb-2">
-                    <Layers className="w-4 h-4 shrink-0" />
-                    <span>PORTFOLIO SHOWCASE</span>
-                  </div>
-                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-                    Previous <span className="gradient-text-red">Projects</span>
-                  </h2>
-                </div>
-              </div>
-
+            <section id="work" className="scroll-mt-28 space-y-8 relative z-10">
+              <SectionHeading title="Selected work" text="Recent systems and websites delivered for business clients." />
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
-                {projects.map((project) => (
-                  <ThreeDCard key={project.id} className="h-full">
-                    <article className="h-full rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col relative group border border-red-500/30 bg-black/90 shadow-[0_0_20px_rgba(0,0,0,0.8)] hover:shadow-[0_0_30px_rgba(239,68,68,0.25)] transition-all">
-                      <div className="relative w-full aspect-video bg-neutral-950 overflow-hidden border-b border-red-500/25">
-                        <div className="w-full h-full bg-gradient-to-br from-red-950/40 via-black to-neutral-950 flex flex-col items-center justify-center p-4 sm:p-6 text-red-500/60">
-                          <Code2 className="w-10 h-10 sm:w-12 sm:h-12 mb-2 text-red-500/70" />
-                          <span className="text-xs font-mono uppercase tracking-widest text-red-400/80">{project.status_text}</span>
-                        </div>
-                        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90" />
+                {projects.map((p) => (
+                  <ThreeDCard key={p.id} className="h-full">
+                    <article className="h-full rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col border border-red-500/30 bg-black/90 hover:shadow-[0_0_30px_rgba(239,68,68,0.25)] transition-shadow">
+                      <div className="aspect-video bg-gradient-to-br from-red-950/40 via-black to-neutral-950 flex flex-col items-center justify-center border-b border-red-500/25">
+                        <Code2 className="w-10 h-10 text-red-500/70 mb-2" />
+                        <span className="text-xs text-red-400/80">{p.category}</span>
                       </div>
-
-                      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+                      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
                         <div className="space-y-2">
-                          <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-red-400 transition-colors">
-                            {project.title}
-                          </h3>
-
-                          <p className="text-neutral-300 text-sm leading-relaxed font-normal">
-                            {project.description}
-                          </p>
+                          <h3 className="text-lg sm:text-xl font-bold text-white">{p.title}</h3>
+                          <p className="text-neutral-300 text-sm leading-relaxed">{p.description}</p>
                         </div>
-
-                        <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-red-500/20 text-xs font-mono">
-                          {project.live_url && (
-                            <a
-                              href={project.live_url}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center justify-center gap-1.5 w-full sm:w-auto px-3 py-2.5 min-h-[44px] rounded-lg bg-red-950/40 hover:bg-red-900/60 border border-red-500/35 text-red-400 hover:text-red-300 transition-colors group/link font-bold cursor-pointer"
-                            >
-                              <Globe className="w-3.5 h-3.5 text-red-500 shrink-0" />
-                              <span>LIVE PREVIEW</span>
-                              <ArrowUpRight className="w-3 h-3 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform shrink-0" />
-                            </a>
-                          )}
-                        </div>
+                        {p.live_url && (
+                          <a
+                            href={p.live_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-400 hover:text-red-300 transition-colors min-h-[44px]"
+                          >
+                            View live site
+                            <ArrowUpRight className="w-4 h-4 shrink-0" />
+                          </a>
+                        )}
                       </div>
                     </article>
                   </ThreeDCard>
@@ -297,77 +234,103 @@ export default function Portfolio() {
             </section>
           </Scroll3DReveal>
 
-          <footer id="contact" className="pt-10 sm:pt-16 pb-8 sm:pb-12 border-t border-red-500/30 relative z-20 group/footer" suppressHydrationWarning>
-            <div className="rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-12 mb-8 sm:mb-12 relative overflow-hidden bg-black/95 border border-red-500/35 text-left flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-8 shadow-[0_0_30px_rgba(0,0,0,0.8)]">
+          <Scroll3DReveal direction="up">
+            <section id="process" className="scroll-mt-28 space-y-8 relative z-10">
+              <SectionHeading title="How a project runs" text="A simple, predictable process so you always know what happens next." />
+              <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {steps.map((s, i) => (
+                  <li key={s.title} className="p-5 rounded-2xl bg-black/90 border border-red-500/25">
+                    <span className="text-red-500 font-mono text-sm font-bold">{i + 1}</span>
+                    <h3 className="text-lg font-bold text-white mt-2 mb-1.5">{s.title}</h3>
+                    <p className="text-neutral-400 text-sm leading-relaxed">{s.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          </Scroll3DReveal>
+
+          <Scroll3DReveal direction="up">
+            <section id="faq" className="scroll-mt-28 max-w-3xl mx-auto w-full space-y-8 relative z-10">
+              <SectionHeading title="Common questions" />
+              <div className="divide-y divide-red-500/20 border-y border-red-500/20">
+                {faqs.map((f) => (
+                  <details key={f.q} className="group py-5">
+                    <summary className="flex items-center justify-between gap-4 cursor-pointer list-none text-white font-semibold [&::-webkit-details-marker]:hidden">
+                      {f.q}
+                      <ChevronDown className="w-5 h-5 text-red-500 shrink-0 transition-transform group-open:rotate-180" />
+                    </summary>
+                    <p className="mt-3 text-neutral-400 text-sm leading-relaxed">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          </Scroll3DReveal>
+
+          <footer id="contact" className="scroll-mt-28 pt-10 sm:pt-16 pb-8 sm:pb-12 border-t border-red-500/30 relative z-20">
+            <div className="rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-12 mb-10 bg-black/95 border border-red-500/35 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-8 shadow-[0_0_30px_rgba(0,0,0,0.8)]">
               <div className="space-y-3 max-w-2xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-red-500/40 text-red-400 text-[11px] sm:text-xs font-mono uppercase tracking-widest">
-                  <Mail className="w-3.5 h-3.5 text-red-500 shrink-0" />
-                  <span>START A CONVERSATION</span>
-                </div>
-                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
-                  Have a project or website in mind?
-                </h3>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">Tell us about your project</h2>
                 <p className="text-neutral-300 text-sm sm:text-base leading-relaxed">
-                  I am available for website development, web applications, and system development opportunities. Get in touch to discuss how I can help bring your project to life.
+                  Share what you need and we reply within one business day with next steps and a rough timeline.
                 </p>
               </div>
-
               <a
-                href={`mailto:${profile.contact_email}`}
-                className="w-full lg:w-auto px-6 sm:px-8 py-4 min-h-[44px] rounded-2xl bg-gradient-to-r from-red-600 via-red-500 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold text-sm tracking-wider shadow-[0_0_25px_rgba(239,68,68,0.4)] transition-all flex items-center justify-center gap-3 shrink-0 border border-red-400/40 lg:hover:scale-105 cursor-pointer"
+                href={`mailto:${brand.email}?subject=${encodeURIComponent("New project inquiry")}`}
+                className="w-full lg:w-auto px-8 py-4 min-h-[44px] rounded-2xl bg-gradient-to-r from-red-600 via-red-500 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold text-sm shadow-[0_0_25px_rgba(239,68,68,0.4)] transition-all flex items-center justify-center gap-3 shrink-0 border border-red-400/40"
               >
-                <Mail className="w-5 h-5 text-white shrink-0" />
-                <span>SEND DIRECT EMAIL</span>
+                <Mail className="w-5 h-5 shrink-0" />
+                <span>Email {brand.name}</span>
               </a>
             </div>
 
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 sm:gap-8">
+            <div className="flex flex-col sm:flex-row justify-between items-start gap-8">
               <div className="space-y-2.5">
-                <div className="flex items-center gap-3 text-red-500 font-extrabold tracking-tight text-lg sm:text-xl">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-red-600 to-red-950 flex items-center justify-center text-white text-sm font-black border border-red-400/40 shadow-[0_0_12px_rgba(239,68,68,0.5)] shrink-0">
-                    {fullName.charAt(0)}
-                  </div>
-                  <span className="text-white">{fullName}</span>
+                <div className="flex items-center gap-3">
+                  <span className="w-9 h-9 rounded-xl overflow-hidden bg-black flex items-center justify-center border border-red-400/40 shrink-0 relative">
+                    <Image src="/logo.jpg" alt={brand.name} fill className="object-cover" sizes="36px" />
+                  </span>
+                  <span className="text-white font-extrabold tracking-tight text-lg">{brand.name}</span>
                 </div>
-                <p className="text-neutral-400 text-sm max-w-md leading-relaxed">
-                  {headline}
-                </p>
+                <p className="text-neutral-400 text-sm">{brand.descriptor}</p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                {profile.github_url && (
+              <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-neutral-400" aria-label="Footer">
+                {nav.map((item) => (
+                  <a key={item.href} href={item.href} className="hover:text-white transition-colors">
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+
+              <div className="flex items-center gap-3">
+                {brand.github_url && (
                   <a
-                    href={profile.github_url}
+                    href={brand.github_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-black border border-red-500/35 text-neutral-300 hover:text-red-400 hover:border-red-500/70 transition-all shadow-[0_0_15px_rgba(0,0,0,0.8)] flex items-center justify-center cursor-pointer"
+                    className="w-11 h-11 rounded-xl bg-black border border-red-500/35 text-neutral-300 hover:text-red-400 hover:border-red-500/70 transition-all flex items-center justify-center"
                     aria-label="GitHub"
                   >
-                    <GithubIcon className="w-5 h-5" />
+                    <GithubIcon />
                   </a>
                 )}
-
-                {profile.linkedin_url && (
+                {brand.linkedin_url && (
                   <a
-                    href={profile.linkedin_url}
+                    href={brand.linkedin_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-black border border-red-500/35 text-neutral-300 hover:text-red-400 hover:border-red-500/70 transition-all shadow-[0_0_15px_rgba(0,0,0,0.8)] flex items-center justify-center cursor-pointer"
+                    className="w-11 h-11 rounded-xl bg-black border border-red-500/35 text-neutral-300 hover:text-red-400 hover:border-red-500/70 transition-all flex items-center justify-center"
                     aria-label="LinkedIn"
                   >
-                    <LinkedinIcon className="w-5 h-5" />
+                    <LinkedinIcon />
                   </a>
                 )}
               </div>
             </div>
 
-            <div className="mt-8 sm:mt-10 pt-6 border-t border-neutral-900 flex flex-col md:flex-row items-start md:items-center justify-between text-xs font-mono text-neutral-500 gap-3 md:gap-4 text-left">
-              <p>© {new Date().getFullYear()} {fullName}. All rights reserved.</p>
-              <p className="flex items-center gap-2 text-red-400/80">
-                <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse shadow-[0_0_8px_#ef4444] shrink-0" />
-                Built with Next.js, React & Tailwind CSS
-              </p>
-            </div>
+            <p className="mt-8 pt-6 border-t border-neutral-900 text-xs font-mono text-neutral-500">
+              © {new Date().getFullYear()} {brand.name}. All rights reserved.
+            </p>
           </footer>
         </main>
       </div>
