@@ -6,6 +6,7 @@ import ThreeDCard from "@/components/ThreeDCard";
 import Scroll3DReveal from "@/components/Scroll3DReveal";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import GeometricBackground from "@/components/GeometricBackground";
+import SectionSnap from "@/components/SectionSnap";
 import { brand } from "@/lib/brand";
 import {
   ArrowUpRight,
@@ -112,6 +113,7 @@ export default function Home() {
     <ParallaxWrapper>
       <GeometricBackground />
       <ScrollIndicator />
+      <SectionSnap />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 relative overflow-x-hidden" suppressHydrationWarning>
         <header className="flex items-center justify-between gap-4 relative z-30">
@@ -138,7 +140,7 @@ export default function Home() {
 
         <main className="space-y-20 sm:space-y-28 lg:space-y-36" suppressHydrationWarning>
           <Scroll3DReveal direction="up">
-            <section className="flex flex-col items-center text-center max-w-4xl mx-auto relative pt-16 sm:pt-24 lg:pt-32">
+            <section data-snap-section className="flex flex-col items-center text-center max-w-4xl mx-auto relative max-md:min-h-[85vh] max-md:flex max-md:flex-col max-md:justify-center pt-20 sm:pt-24 lg:pt-32">
               <div className="absolute top-[30%] sm:top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[200px] sm:w-[500px] sm:h-[300px] bg-red-600/10 rounded-full blur-[70px] sm:blur-[100px] pointer-events-none" />
 
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.1] mb-6">
@@ -179,7 +181,7 @@ export default function Home() {
           </Scroll3DReveal>
 
           <Scroll3DReveal direction="up">
-            <section id="services" className="scroll-mt-28 grid lg:grid-cols-[1fr_1.6fr] gap-8 lg:gap-16 relative z-10">
+            <section id="services" data-snap-section className="scroll-mt-28 grid lg:grid-cols-[1fr_1.6fr] gap-8 lg:gap-16 relative z-10 max-md:min-h-[85vh] max-md:flex max-md:flex-col max-md:justify-center">
               <SectionHeading title="What we build" text="From a first website to the systems that run your operations." />
               <div className="divide-y divide-red-500/20 border-y border-red-500/20">
                 {services.map(({ icon: Icon, title, text }) => (
@@ -200,7 +202,7 @@ export default function Home() {
           </Scroll3DReveal>
 
           <Scroll3DReveal direction="up">
-            <section id="work" className="scroll-mt-28 space-y-8 relative z-10">
+            <section id="work" data-snap-section className="scroll-mt-28 space-y-8 relative z-10 max-md:min-h-[85vh] max-md:flex max-md:flex-col max-md:justify-center">
               <SectionHeading title="Selected work" text="Recent systems and websites delivered for business clients." />
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
                 {projects.map((p) => (
@@ -235,7 +237,7 @@ export default function Home() {
           </Scroll3DReveal>
 
           <Scroll3DReveal direction="up">
-            <section id="process" className="scroll-mt-28 space-y-8 relative z-10">
+            <section id="process" data-snap-section className="scroll-mt-28 space-y-8 relative z-10 max-md:min-h-[85vh] max-md:flex max-md:flex-col max-md:justify-center">
               <SectionHeading title="How a project runs" text="A simple, predictable process so you always know what happens next." />
               <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {steps.map((s, i) => (
@@ -250,7 +252,7 @@ export default function Home() {
           </Scroll3DReveal>
 
           <Scroll3DReveal direction="up">
-            <section id="faq" className="scroll-mt-28 max-w-3xl mx-auto w-full space-y-8 relative z-10">
+            <section id="faq" data-snap-section className="scroll-mt-28 max-w-3xl mx-auto w-full space-y-8 relative z-10 max-md:min-h-[85vh] max-md:flex max-md:flex-col max-md:justify-center">
               <SectionHeading title="Common questions" />
               <div className="divide-y divide-red-500/20 border-y border-red-500/20">
                 {faqs.map((f) => (
@@ -266,7 +268,7 @@ export default function Home() {
             </section>
           </Scroll3DReveal>
 
-          <footer id="contact" className="scroll-mt-28 pt-10 sm:pt-16 pb-8 sm:pb-12 border-t border-red-500/30 relative z-20">
+          <footer id="contact" data-snap-section className="scroll-mt-28 pt-10 sm:pt-16 pb-8 sm:pb-12 border-t border-red-500/30 relative z-20">
             <div className="rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-12 mb-10 bg-black/95 border border-red-500/35 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-8 shadow-[0_0_30px_rgba(0,0,0,0.8)]">
               <div className="space-y-3 max-w-2xl">
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">Tell us about your project</h2>

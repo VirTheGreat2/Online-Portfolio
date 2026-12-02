@@ -108,8 +108,9 @@ export default function CapabilitiesSection() {
 
   return (
     <section 
-      id="services" 
-      className="max-w-6xl mx-auto relative z-10 scroll-mt-28 px-4 sm:px-6 outline-none"
+      id="services-capabilities"
+      data-snap-section
+      className="max-w-6xl mx-auto relative z-10 scroll-mt-28 px-4 sm:px-6 outline-none max-md:min-h-[85vh] max-md:flex max-md:flex-col max-md:justify-center"
       aria-label="Services and Solutions Carousel"
       suppressHydrationWarning
     >
