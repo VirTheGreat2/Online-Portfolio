@@ -109,7 +109,7 @@ export default function CapabilitiesSection() {
   return (
     <section 
       id="services" 
-      className="max-w-6xl mx-auto relative z-10 scroll-mt-28 px-6 outline-none"
+      className="max-w-6xl mx-auto relative z-10 scroll-mt-28 px-4 sm:px-6 outline-none"
       aria-label="Services and Solutions Carousel"
       suppressHydrationWarning
     >
@@ -120,10 +120,10 @@ export default function CapabilitiesSection() {
 
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-10">
-        <h2 className="text-5xl font-black text-white tracking-tight">
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
           What We <span className="gradient-text-red">Offer</span>
         </h2>
-        <p className="text-neutral-300 text-base mt-3 max-w-2xl mx-auto leading-relaxed px-2 font-normal">
+        <p className="text-neutral-300 text-sm sm:text-base mt-3 max-w-2xl mx-auto leading-relaxed px-2 font-normal">
           Explore our premium digital product offerings designed to solve business challenges, improve operational efficiency, and deliver outstanding software experiences.
         </p>
       </div>
@@ -133,7 +133,7 @@ export default function CapabilitiesSection() {
         ref={containerRef}
         tabIndex={0}
         onKeyDown={handleKeyDown}
-        className="relative w-full max-w-xl mx-auto h-[440px] [perspective:1200px] focus:outline-none focus:ring-1 focus:ring-red-500/40 rounded-3xl"
+        className="relative w-full max-w-xl mx-auto h-[480px] sm:h-[440px] [perspective:1200px] focus:outline-none focus:ring-1 focus:ring-red-500/40 rounded-3xl"
         aria-roledescription="carousel"
       >
         {SERVICES.map((service, idx) => {
@@ -218,7 +218,7 @@ export default function CapabilitiesSection() {
 
               {/* Main Card Outer Shell */}
               <div 
-                className={`relative w-full h-full p-6 rounded-3xl bg-black/90 border transition-all duration-300 backdrop-blur-xl flex flex-col justify-between shadow-[0_0_30px_rgba(0,0,0,0.9)] ${
+                className={`relative w-full h-full p-5 sm:p-6 rounded-3xl bg-black/90 border transition-all duration-300 backdrop-blur-xl flex flex-col justify-between shadow-[0_0_30px_rgba(0,0,0,0.9)] ${
                   isActive 
                     ? "border-red-500/60 shadow-[0_0_35px_rgba(239,68,68,0.25)] ring-1 ring-red-500/30" 
                     : "border-red-500/25 hover:border-red-500/50 hover:shadow-[0_0_20px_rgba(239,68,68,0.15)]"
