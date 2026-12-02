@@ -46,8 +46,8 @@ export default function Portfolio() {
     full_name: "Virgilio Flor E. Guaño",
     headline: "Experienced Full-stack Web Developer | Websites & Business Applications",
     short_bio: "I build high-performance websites, dynamic web applications, and custom software systems designed to solve real business problems and empower growth.",
-    github_url: "https://github.com",
-    linkedin_url: "https://linkedin.com",
+    github_url: "https://github.com/VirTheGreat2",
+    linkedin_url: "https://www.linkedin.com/in/virgilio-flor-gua%C3%B1o-498860453/",
     contact_email: "virgilio.guano@example.com",
     avatar_url: "/avatar.png"
   };
@@ -267,11 +267,7 @@ export default function Portfolio() {
                   </h2>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <span className="text-[11px] sm:text-xs font-mono text-red-400 bg-red-950/60 px-3.5 py-2 rounded-xl border border-red-500/35 min-h-[44px] flex items-center">
-                    {projects.length} PROJECTS COMPLETED
-                  </span>
-                </div>
+
               </div>
 
               {/* Projects Grid Layout */}
