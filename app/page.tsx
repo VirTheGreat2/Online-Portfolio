@@ -88,29 +88,29 @@ export default function Portfolio() {
       <GeometricBackground />
       <ScrollIndicator />
 
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 relative overflow-x-hidden" suppressHydrationWarning>
+      <div className="max-w-7xl mx-auto px-8 py-6 relative overflow-x-hidden" suppressHydrationWarning>
         {/* Main Content */}
-        <main className="space-y-20 md:space-y-36" suppressHydrationWarning>
+        <main className="space-y-36" suppressHydrationWarning>
           
           {/* Clean & High-Impact Hero Section */}
           <Scroll3DReveal direction="up">
-            <section className="flex flex-col items-center text-center max-w-4xl mx-auto relative pt-28 sm:pt-44 md:pt-52" suppressHydrationWarning>
+            <section className="flex flex-col items-center text-center max-w-4xl mx-auto relative pt-52" suppressHydrationWarning>
               {/* Ambient Accent Glow */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] sm:w-[500px] h-[220px] sm:h-[300px] bg-red-600/10 rounded-full blur-[90px] sm:blur-[100px] pointer-events-none" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-red-600/10 rounded-full blur-[100px] pointer-events-none" />
 
               {/* Main Headline */}
-              <h1 className="text-3xl xs:text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.15] mb-8">
+              <h1 className="text-7xl font-black tracking-tight text-white leading-[1.15] mb-8">
                 Building Modern Websites &{" "}
-                <span className="gradient-text-red drop-shadow-[0_0_20px_rgba(239,68,68,0.4)] block sm:inline">
+                <span className="gradient-text-red drop-shadow-[0_0_20px_rgba(239,68,68,0.4)] inline">
                   Web Applications.
                 </span>
               </h1>
 
               {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto mb-10 sm:mb-12">
+              <div className="flex flex-row items-center justify-center gap-4 w-auto mb-12">
                 <a
                   href="#projects"
-                  className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 min-h-[44px] rounded-xl bg-gradient-to-r from-red-600 via-red-500 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold text-xs sm:text-sm tracking-wide shadow-[0_0_25px_rgba(239,68,68,0.4)] hover:shadow-[0_0_40px_rgba(239,68,68,0.6)] transition-all flex items-center justify-center gap-2 group border border-red-400/40 cursor-pointer"
+                  className="px-8 py-4 min-h-[44px] rounded-xl bg-gradient-to-r from-red-600 via-red-500 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold text-sm tracking-wide shadow-[0_0_25px_rgba(239,68,68,0.4)] hover:shadow-[0_0_40px_rgba(239,68,68,0.6)] transition-all flex items-center justify-center gap-2 group border border-red-400/40 cursor-pointer"
                 >
                   <span>VIEW MY PREVIOUS PROJECTS</span>
                   <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform shrink-0" />
@@ -118,13 +118,13 @@ export default function Portfolio() {
 
                 <a
                   href="#contact"
-                  className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 min-h-[44px] rounded-xl bg-black/80 hover:bg-red-950/40 text-neutral-200 hover:text-white border border-red-500/35 hover:border-red-500/70 font-semibold text-xs sm:text-sm transition-all backdrop-blur-md shadow-[0_0_15px_rgba(0,0,0,0.8)] text-center cursor-pointer flex items-center justify-center"
+                  className="px-8 py-4 min-h-[44px] rounded-xl bg-black/80 hover:bg-red-950/40 text-neutral-200 hover:text-white border border-red-500/35 hover:border-red-500/70 font-semibold text-sm transition-all backdrop-blur-md shadow-[0_0_15px_rgba(0,0,0,0.8)] text-center cursor-pointer flex items-center justify-center"
                 >
                   GET IN TOUCH
                 </a>
 
                 {/* Social Quick Links */}
-                <div className="flex items-center gap-2 pt-1 sm:pt-0 sm:ml-2">
+                <div className="flex items-center gap-2 ml-2">
                   {profile.github_url && (
                     <a
                       href={profile.github_url}
@@ -151,21 +151,21 @@ export default function Portfolio() {
               </div>
 
               {/* Core Feature Highlights Strip */}
-              <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 w-full max-w-5xl text-left">
+              <div className="grid grid-cols-4 gap-4 w-full max-w-5xl text-left">
                 <div className="p-4 rounded-2xl bg-black/90 border border-red-500/25 flex flex-col justify-center">
-                  <div className="text-red-500 font-mono text-sm sm:text-base font-bold tracking-tight leading-snug mb-1.5">Custom Websites</div>
+                  <div className="text-red-500 font-mono text-base font-bold tracking-tight leading-snug mb-1.5">Custom Websites</div>
                   <div className="text-neutral-400 text-xs leading-relaxed">Modern websites tailored to your business and your customers.</div>
                 </div>
                 <div className="p-4 rounded-2xl bg-black/90 border border-red-500/25 flex flex-col justify-center">
-                  <div className="text-red-500 font-mono text-sm sm:text-base font-bold tracking-tight leading-snug mb-1.5">Business Applications</div>
+                  <div className="text-red-500 font-mono text-base font-bold tracking-tight leading-snug mb-1.5">Business Applications</div>
                   <div className="text-neutral-400 text-xs leading-relaxed">Practical tools to manage customers, operations, and daily tasks.</div>
                 </div>
                 <div className="p-4 rounded-2xl bg-black/90 border border-red-500/25 flex flex-col justify-center">
-                  <div className="text-red-500 font-mono text-sm sm:text-base font-bold tracking-tight leading-snug mb-1.5">User-Friendly Systems</div>
+                  <div className="text-red-500 font-mono text-base font-bold tracking-tight leading-snug mb-1.5">User-Friendly Systems</div>
                   <div className="text-neutral-400 text-xs leading-relaxed">Simple, intuitive websites and systems that are easy to use.</div>
                 </div>
                 <div className="p-4 rounded-2xl bg-black/90 border border-red-500/25 flex flex-col justify-center">
-                  <div className="text-red-500 font-mono text-sm sm:text-base font-bold tracking-tight leading-snug mb-1.5">Business Automation</div>
+                  <div className="text-red-500 font-mono text-base font-bold tracking-tight leading-snug mb-1.5">Business Automation</div>
                   <div className="text-neutral-400 text-xs leading-relaxed">Reduce repetitive tasks and make everyday workflows easier.</div>
                 </div>
               </div>
@@ -175,14 +175,14 @@ export default function Portfolio() {
           {/* Section 1: About Me */}
           <Scroll3DReveal direction="up">
             <section id="about" className="max-w-5xl mx-auto relative z-10 scroll-mt-28" suppressHydrationWarning>
-              <div className="rounded-3xl p-5 sm:p-12 relative overflow-hidden bg-black/90 border border-red-500/35 shadow-[0_0_30px_rgba(0,0,0,0.8)]">
+              <div className="rounded-3xl p-12 relative overflow-hidden bg-black/90 border border-red-500/35 shadow-[0_0_30px_rgba(0,0,0,0.8)]">
                 {/* Background glow */}
                 <div className="absolute -top-24 -right-24 w-72 h-72 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
 
-                <div className="flex flex-col md:flex-row gap-6 lg:gap-12 items-center md:items-start relative z-10">
+                <div className="flex flex-row gap-12 items-start relative z-10">
                   {/* Avatar */}
                   <div className="relative group/avatar shrink-0">
-                    <div className="relative w-32 h-32 sm:w-48 sm:h-48 rounded-2xl overflow-hidden ring-2 ring-red-500/50 ring-offset-4 ring-offset-black shadow-[0_0_20px_rgba(239,68,68,0.3)]">
+                    <div className="relative w-48 h-48 rounded-2xl overflow-hidden ring-2 ring-red-500/50 ring-offset-4 ring-offset-black shadow-[0_0_20px_rgba(239,68,68,0.3)]">
                       {profile.avatar_url ? (
                         <Image
                           src={profile.avatar_url}
@@ -193,7 +193,7 @@ export default function Portfolio() {
                         />
                       ) : (
                         <div className="w-full h-full bg-gradient-to-br from-red-950 via-black to-neutral-950 flex flex-col items-center justify-center text-red-500">
-                          <span className="text-4xl sm:text-5xl font-black tracking-widest">{fullName.charAt(0)}</span>
+                          <span className="text-5xl font-black tracking-widest">{fullName.charAt(0)}</span>
                           <span className="text-[10px] font-mono text-neutral-400 mt-2">DEVELOPER PORTRAIT</span>
                         </div>
                       )}
@@ -201,28 +201,28 @@ export default function Portfolio() {
                   </div>
 
                   {/* Identity Content */}
-                  <div className="flex-1 space-y-5 sm:space-y-6 text-center md:text-left">
+                  <div className="flex-1 space-y-6 text-left">
                     <div className="space-y-3">
                       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-red-500/40 text-red-400 text-xs font-mono uppercase tracking-widest">
                         <Sparkles className="w-3.5 h-3.5 text-red-500 shrink-0" />
                         <span>ABOUT THE DEVELOPER</span>
                       </div>
-                      <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                      <h2 className="text-4xl font-extrabold text-white tracking-tight">
                         {fullName}
                       </h2>
-                      <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
+                      <p className="text-neutral-300 text-sm leading-relaxed">
                         {profile.short_bio}
                       </p>
                     </div>
 
                     {/* Highlights Cards */}
-                    <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+                    <div className="grid grid-cols-3 gap-4">
                       <div className="p-3.5 rounded-2xl bg-black/60 border border-red-500/25">
                         <div className="flex items-center gap-2 text-red-400 mb-1">
                           <Code2 className="w-4 h-4 shrink-0" />
                           <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">Core Expertise</span>
                         </div>
-                        <p className="text-xs sm:text-sm font-bold text-white">Full-Stack Web Dev</p>
+                        <p className="text-sm font-bold text-white">Full-Stack Web Dev</p>
                       </div>
 
                       <div className="p-3.5 rounded-2xl bg-black/60 border border-red-500/25">
@@ -230,15 +230,15 @@ export default function Portfolio() {
                           <Cpu className="w-4 h-4 shrink-0" />
                           <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">Specialization</span>
                         </div>
-                        <p className="text-xs sm:text-sm font-bold text-white">Web Apps & Systems</p>
+                        <p className="text-sm font-bold text-white">Web Apps & Systems</p>
                       </div>
 
-                      <div className="p-3.5 rounded-2xl bg-black/60 border border-red-500/25 xs:col-span-2 sm:col-span-1">
+                      <div className="p-3.5 rounded-2xl bg-black/60 border border-red-500/25">
                         <div className="flex items-center gap-2 text-red-400 mb-1">
                           <ShieldCheck className="w-4 h-4 shrink-0" />
                           <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">Quality</span>
                         </div>
-                        <p className="text-xs sm:text-sm font-bold text-white">Clean & Scalable Code</p>
+                        <p className="text-sm font-bold text-white">Clean & Scalable Code</p>
                       </div>
                     </div>
                   </div>
@@ -254,24 +254,22 @@ export default function Portfolio() {
 
           {/* Section 3: Previous Projects */}
           <Scroll3DReveal direction="up">
-            <section id="projects" className="space-y-6 sm:space-y-8 relative z-10 scroll-mt-28 group/projects" suppressHydrationWarning>
+            <section id="projects" className="space-y-8 relative z-10 scroll-mt-28 group/projects" suppressHydrationWarning>
               {/* Section Header */}
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-red-500/25 pb-6">
+              <div className="flex flex-row items-end justify-between gap-4 border-b border-red-500/25 pb-6">
                 <div>
                   <div className="flex items-center gap-2 text-red-500 font-mono text-xs uppercase tracking-widest mb-2">
                     <Layers className="w-4 h-4 shrink-0" />
                     <span>PORTFOLIO SHOWCASE</span>
                   </div>
-                  <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
+                  <h2 className="text-5xl font-black text-white tracking-tight">
                     Previous <span className="gradient-text-red">Projects</span>
                   </h2>
                 </div>
-
-
               </div>
 
               {/* Projects Grid Layout */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              <div className="grid grid-cols-3 gap-8">
                 {projects.map((project) => (
                   <ThreeDCard key={project.id} className="h-full">
                     <article className="h-full rounded-3xl overflow-hidden flex flex-col relative group border border-red-500/30 bg-black/90 shadow-[0_0_20px_rgba(0,0,0,0.8)] hover:shadow-[0_0_30px_rgba(239,68,68,0.25)] transition-all">
@@ -285,13 +283,13 @@ export default function Portfolio() {
                       </div>
 
                       {/* Content Section */}
-                      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+                      <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                         <div className="space-y-2">
-                          <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-red-400 transition-colors">
+                          <h3 className="text-xl font-bold text-white group-hover:text-red-400 transition-colors">
                             {project.title}
                           </h3>
 
-                          <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed font-normal">
+                          <p className="text-neutral-300 text-sm leading-relaxed font-normal">
                             {project.description}
                           </p>
                         </div>
@@ -320,31 +318,31 @@ export default function Portfolio() {
           </Scroll3DReveal>
 
           {/* Footer / Contact Section */}
-          <footer id="contact" className="pt-12 sm:pt-16 pb-12 border-t border-red-500/30 relative z-20 group/footer" suppressHydrationWarning>
-            <div className="rounded-3xl p-6 sm:p-12 mb-10 sm:mb-12 relative overflow-hidden bg-black/95 border border-red-500/35 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6 sm:gap-8 shadow-[0_0_30px_rgba(0,0,0,0.8)]">
+          <footer id="contact" className="pt-16 pb-12 border-t border-red-500/30 relative z-20 group/footer" suppressHydrationWarning>
+            <div className="rounded-3xl p-12 mb-12 relative overflow-hidden bg-black/95 border border-red-500/35 text-left flex flex-row items-center justify-between gap-8 shadow-[0_0_30px_rgba(0,0,0,0.8)]">
               <div className="space-y-3 max-w-2xl">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-red-500/40 text-red-400 text-xs font-mono uppercase tracking-widest">
                   <Mail className="w-3.5 h-3.5 text-red-500 shrink-0" />
                   <span>START A CONVERSATION</span>
                 </div>
-                <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                <h3 className="text-4xl font-extrabold text-white tracking-tight">
                   Have a project or website in mind?
                 </h3>
-                <p className="text-neutral-300 text-xs sm:text-base leading-relaxed">
+                <p className="text-neutral-300 text-base leading-relaxed">
                   I am available for website development, web applications, and system development opportunities. Get in touch to discuss how I can help bring your project to life.
                 </p>
               </div>
 
               <a
                 href={`mailto:${profile.contact_email}`}
-                className="w-full sm:w-auto px-8 py-4 min-h-[44px] rounded-2xl bg-gradient-to-r from-red-600 via-red-500 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold text-xs sm:text-sm tracking-wider shadow-[0_0_25px_rgba(239,68,68,0.4)] transition-all flex items-center justify-center gap-3 shrink-0 border border-red-400/40 hover:scale-105 cursor-pointer"
+                className="px-8 py-4 min-h-[44px] rounded-2xl bg-gradient-to-r from-red-600 via-red-500 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold text-sm tracking-wider shadow-[0_0_25px_rgba(239,68,68,0.4)] transition-all flex items-center justify-center gap-3 shrink-0 border border-red-400/40 hover:scale-105 cursor-pointer"
               >
                 <Mail className="w-5 h-5 text-white shrink-0" />
                 <span>SEND DIRECT EMAIL</span>
               </a>
             </div>
 
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 sm:gap-8">
+            <div className="flex flex-row justify-between items-center gap-8">
               <div className="space-y-2.5">
                 <div className="flex items-center gap-3 text-red-500 font-extrabold tracking-tight text-xl">
                   <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-red-600 to-red-950 flex items-center justify-center text-white text-sm font-black border border-red-400/40 shadow-[0_0_12px_rgba(239,68,68,0.5)] shrink-0">
@@ -352,7 +350,7 @@ export default function Portfolio() {
                   </div>
                   <span className="text-white">{fullName}</span>
                 </div>
-                <p className="text-neutral-400 text-xs sm:text-sm max-w-md leading-relaxed">
+                <p className="text-neutral-400 text-sm max-w-md leading-relaxed">
                   {headline}
                 </p>
               </div>
@@ -385,7 +383,7 @@ export default function Portfolio() {
               </div>
             </div>
 
-            <div className="mt-10 pt-6 border-t border-neutral-900 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-neutral-500 gap-4 text-center sm:text-left">
+            <div className="mt-10 pt-6 border-t border-neutral-900 flex flex-row items-center justify-between text-xs font-mono text-neutral-500 gap-4 text-left">
               <p>© {new Date().getFullYear()} {fullName}. All rights reserved.</p>
               <p className="flex items-center gap-2 text-red-400/80">
                 <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse shadow-[0_0_8px_#ef4444] shrink-0" />
