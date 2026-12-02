@@ -1,16 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { createServerSideClient } from "@/lib/supabase-server";
-import { checkAdmin } from "@/lib/auth";
-import BioFormModal from "@/components/BioFormModal";
-import ProjectFormModal from "@/components/ProjectFormModal";
 import ParallaxWrapper from "@/components/ParallaxWrapper";
 import ScrollIndicator from "@/components/ScrollIndicator";
 import ThreeDCard from "@/components/ThreeDCard";
 import Scroll3DReveal from "@/components/Scroll3DReveal";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import GeometricBackground from "@/components/GeometricBackground";
-import { deleteProject } from "@/app/actions";
 import { 
   Mail, 
   Sparkles, 
@@ -19,10 +14,8 @@ import {
   Layers, 
   Cpu, 
   ArrowUpRight, 
-  Trash2, 
   FolderGit2,
   Globe,
-  Plus,
   ShieldCheck
 } from "lucide-react";
 
@@ -47,25 +40,48 @@ function LinkedinIcon({ className = "w-5 h-5" }: { className?: string }) {
 
 export const revalidate = 0;
 
-export default async function Portfolio() {
-  const supabase = await createServerSideClient();
-  const isAdmin = await checkAdmin();
+export default function Portfolio() {
+  // Hardcoded profile data
+  const profile = {
+    full_name: "Virgilio Flor E. Guaño",
+    headline: "Experienced Full-stack Web Developer | Websites & Business Applications",
+    short_bio: "I build high-performance websites, dynamic web applications, and custom software systems designed to solve real business problems and empower growth.",
+    github_url: "https://github.com",
+    linkedin_url: "https://linkedin.com",
+    contact_email: "virgilio.guano@example.com",
+    avatar_url: "/avatar.png"
+  };
 
-  // Fetch Profile
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("*")
-    .single();
+  // Hardcoded static projects list (3 high quality works)
+  const projects = [
+    {
+      id: "1",
+      title: "Enterprise Inventory & Operations System",
+      description: "A comprehensive web-based business management system designed to track inventory levels, manage suppliers, and automate daily operational workflows with real-time analytics.",
+      status_text: "Business Application",
+      live_url: "https://example.com",
+      image_url: ""
+    },
+    {
+      id: "2",
+      title: "Modern E-Commerce Storefront & CMS",
+      description: "A high-performance online store featuring lightning-fast product search, seamless checkout integration, responsive catalog grid, and an intuitive customer management interface.",
+      status_text: "Custom Website",
+      live_url: "https://example.com",
+      image_url: ""
+    },
+    {
+      id: "3",
+      title: "Workflow Automation Dashboard",
+      description: "An automated business dashboard built to streamline repetitive administrative tasks, generate automated client reports, and centralize business communications.",
+      status_text: "Business Automation",
+      live_url: "https://example.com",
+      image_url: ""
+    }
+  ];
 
-  // Fetch Projects
-  const { data: projects } = await supabase
-    .from("projects")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  const fullName = profile?.full_name || "Virgilio Flor E. Guaño";
-  const headline = profile?.headline || "Experienced Full-stack Web Developer | Websites & Business Applications";
-  const shortBio = profile?.short_bio || "I build high-performance websites, dynamic web applications, and custom software systems designed to solve real business problems and empower growth.";
+  const fullName = profile.full_name;
+  const headline = profile.headline;
 
   return (
     <ParallaxWrapper>
@@ -109,7 +125,7 @@ export default async function Portfolio() {
 
                 {/* Social Quick Links */}
                 <div className="flex items-center gap-2 pt-1 sm:pt-0 sm:ml-2">
-                  {profile?.github_url && (
+                  {profile.github_url && (
                     <a
                       href={profile.github_url}
                       target="_blank"
@@ -120,7 +136,7 @@ export default async function Portfolio() {
                       <GithubIcon className="w-5 h-5" />
                     </a>
                   )}
-                  {profile?.linkedin_url && (
+                  {profile.linkedin_url && (
                     <a
                       href={profile.linkedin_url}
                       target="_blank"
@@ -135,22 +151,22 @@ export default async function Portfolio() {
               </div>
 
               {/* Core Feature Highlights Strip */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 w-full max-w-4xl text-left">
-                <div className="p-3.5 sm:p-4 rounded-2xl bg-black/90 border border-red-500/25 flex flex-col justify-center">
-                  <div className="text-red-500 font-mono text-xs sm:text-sm md:text-base font-bold sm:font-black tracking-tight leading-snug mb-1">Custom Built</div>
-                  <div className="text-neutral-400 text-[10px] sm:text-xs font-mono uppercase tracking-wider leading-tight">Tailored to Requirements</div>
+              <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 w-full max-w-5xl text-left">
+                <div className="p-4 rounded-2xl bg-black/90 border border-red-500/25 flex flex-col justify-center">
+                  <div className="text-red-500 font-mono text-sm sm:text-base font-bold tracking-tight leading-snug mb-1.5">Custom Websites</div>
+                  <div className="text-neutral-400 text-xs leading-relaxed">Modern websites tailored to your business and your customers.</div>
                 </div>
-                <div className="p-3.5 sm:p-4 rounded-2xl bg-black/90 border border-red-500/25 flex flex-col justify-center">
-                  <div className="text-red-500 font-mono text-xs sm:text-sm md:text-base font-bold sm:font-black tracking-tight leading-snug mb-1">Full-Stack</div>
-                  <div className="text-neutral-400 text-[10px] sm:text-xs font-mono uppercase tracking-wider leading-tight">Frontend to Backend</div>
+                <div className="p-4 rounded-2xl bg-black/90 border border-red-500/25 flex flex-col justify-center">
+                  <div className="text-red-500 font-mono text-sm sm:text-base font-bold tracking-tight leading-snug mb-1.5">Business Applications</div>
+                  <div className="text-neutral-400 text-xs leading-relaxed">Practical tools to manage customers, operations, and daily tasks.</div>
                 </div>
-                <div className="p-3.5 sm:p-4 rounded-2xl bg-black/90 border border-red-500/25 flex flex-col justify-center">
-                  <div className="text-red-500 font-mono text-xs sm:text-sm md:text-base font-bold sm:font-black tracking-tight leading-snug mb-1">High Performance</div>
-                  <div className="text-neutral-400 text-[10px] sm:text-xs font-mono uppercase tracking-wider leading-tight">Fast & SEO Optimized</div>
+                <div className="p-4 rounded-2xl bg-black/90 border border-red-500/25 flex flex-col justify-center">
+                  <div className="text-red-500 font-mono text-sm sm:text-base font-bold tracking-tight leading-snug mb-1.5">User-Friendly Systems</div>
+                  <div className="text-neutral-400 text-xs leading-relaxed">Simple, intuitive websites and systems that are easy to use.</div>
                 </div>
-                <div className="p-3.5 sm:p-4 rounded-2xl bg-black/90 border border-red-500/25 flex flex-col justify-center">
-                  <div className="text-red-500 font-mono text-xs sm:text-sm md:text-base font-bold sm:font-black tracking-tight leading-snug mb-1">Business Systems</div>
-                  <div className="text-neutral-400 text-[10px] sm:text-xs font-mono uppercase tracking-wider leading-tight">Workflow Automation</div>
+                <div className="p-4 rounded-2xl bg-black/90 border border-red-500/25 flex flex-col justify-center">
+                  <div className="text-red-500 font-mono text-sm sm:text-base font-bold tracking-tight leading-snug mb-1.5">Business Automation</div>
+                  <div className="text-neutral-400 text-xs leading-relaxed">Reduce repetitive tasks and make everyday workflows easier.</div>
                 </div>
               </div>
             </section>
@@ -167,7 +183,7 @@ export default async function Portfolio() {
                   {/* Avatar */}
                   <div className="relative group/avatar shrink-0">
                     <div className="relative w-32 h-32 sm:w-48 sm:h-48 rounded-2xl overflow-hidden ring-2 ring-red-500/50 ring-offset-4 ring-offset-black shadow-[0_0_20px_rgba(239,68,68,0.3)]">
-                      {profile?.avatar_url ? (
+                      {profile.avatar_url ? (
                         <Image
                           src={profile.avatar_url}
                           alt={fullName}
@@ -182,16 +198,23 @@ export default async function Portfolio() {
                         </div>
                       )}
                     </div>
-
-                    {isAdmin && (
-                      <div className="absolute top-2 right-2 opacity-0 group-hover/avatar:opacity-100 transition-opacity z-30">
-                        <BioFormModal profile={profile} initialTab="identity" />
-                      </div>
-                    )}
                   </div>
 
                   {/* Identity Content */}
                   <div className="flex-1 space-y-5 sm:space-y-6 text-center md:text-left">
+                    <div className="space-y-3">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-red-500/40 text-red-400 text-xs font-mono uppercase tracking-widest">
+                        <Sparkles className="w-3.5 h-3.5 text-red-500 shrink-0" />
+                        <span>ABOUT THE DEVELOPER</span>
+                      </div>
+                      <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                        {fullName}
+                      </h2>
+                      <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed">
+                        {profile.short_bio}
+                      </p>
+                    </div>
+
                     {/* Highlights Cards */}
                     <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
                       <div className="p-3.5 rounded-2xl bg-black/60 border border-red-500/25">
@@ -246,120 +269,57 @@ export default async function Portfolio() {
 
                 <div className="flex items-center gap-3">
                   <span className="text-[11px] sm:text-xs font-mono text-red-400 bg-red-950/60 px-3.5 py-2 rounded-xl border border-red-500/35 min-h-[44px] flex items-center">
-                    {projects?.length || 0} PROJECTS COMPLETED
+                    {projects.length} PROJECTS COMPLETED
                   </span>
-
-                  {isAdmin && (
-                    <ProjectFormModal
-                      trigger={
-                        <button className="px-4 py-2.5 min-h-[44px] rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-mono font-bold flex items-center gap-1.5 shadow-[0_0_15px_rgba(239,68,68,0.4)] transition-all cursor-pointer">
-                          <Plus className="w-4 h-4 shrink-0" />
-                          <span>ADD PROJECT</span>
-                        </button>
-                      }
-                    />
-                  )}
                 </div>
               </div>
 
               {/* Projects Grid Layout */}
-              {!projects || projects.length === 0 ? (
-                <div className="rounded-3xl p-8 sm:p-12 text-center text-neutral-400 max-w-lg mx-auto bg-black/90 border border-red-500/30">
-                  <FolderGit2 className="w-12 h-12 mx-auto text-red-500/60 mb-4" />
-                  <h3 className="text-lg font-bold text-white mb-2">No Projects Listed Yet</h3>
-                  <p className="text-sm text-neutral-400">
-                    {isAdmin ? "Click 'ADD PROJECT' above to add your work." : "Projects will be displayed here shortly."}
-                  </p>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                  {projects.map((project) => (
-                    <ThreeDCard key={project.id} className="h-full">
-                      <article className="h-full rounded-3xl overflow-hidden flex flex-col relative group border border-red-500/30 bg-black/90 shadow-[0_0_20px_rgba(0,0,0,0.8)] hover:shadow-[0_0_30px_rgba(239,68,68,0.25)] transition-all">
-                        {/* Admin Actions Overlay */}
-                        {isAdmin && (
-                          <div className="absolute top-3 right-3 z-30 flex items-center gap-2 bg-black/95 backdrop-blur-md p-1.5 rounded-xl border border-red-500/50 opacity-0 group-hover:opacity-100 transition-opacity">
-                            <ProjectFormModal project={project} />
-                            <form
-                              action={async () => {
-                                "use server";
-                                await deleteProject(project.id, project.image_url);
-                              }}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                {projects.map((project) => (
+                  <ThreeDCard key={project.id} className="h-full">
+                    <article className="h-full rounded-3xl overflow-hidden flex flex-col relative group border border-red-500/30 bg-black/90 shadow-[0_0_20px_rgba(0,0,0,0.8)] hover:shadow-[0_0_30px_rgba(239,68,68,0.25)] transition-all">
+                      {/* Image / Thumbnail Section */}
+                      <div className="relative w-full aspect-video bg-neutral-950 overflow-hidden border-b border-red-500/25">
+                        <div className="w-full h-full bg-gradient-to-br from-red-950/40 via-black to-neutral-950 flex flex-col items-center justify-center p-6 text-red-500/60">
+                          <Code2 className="w-12 h-12 mb-2 text-red-500/70" />
+                          <span className="text-xs font-mono uppercase tracking-widest text-red-400/80">{project.status_text}</span>
+                        </div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90" />
+                      </div>
+
+                      {/* Content Section */}
+                      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <div className="space-y-2">
+                          <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-red-400 transition-colors">
+                            {project.title}
+                          </h3>
+
+                          <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed font-normal">
+                            {project.description}
+                          </p>
+                        </div>
+
+                        {/* Action Links with >44px Touch Targets */}
+                        <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-red-500/20 text-xs font-mono">
+                          {project.live_url && (
+                            <a
+                              href={project.live_url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-lg bg-red-950/40 hover:bg-red-900/60 border border-red-500/35 text-red-400 hover:text-red-300 transition-colors group/link font-bold cursor-pointer"
                             >
-                              <button
-                                type="submit"
-                                className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-lg text-red-400 hover:text-white hover:bg-red-600/40 transition-colors flex items-center justify-center cursor-pointer"
-                                title="Delete Project"
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            </form>
-                          </div>
-                        )}
-
-                        {/* Image / Thumbnail Section */}
-                        <div className="relative w-full aspect-video bg-neutral-950 overflow-hidden border-b border-red-500/25">
-                          {project.image_url ? (
-                            <Image
-                              src={project.image_url}
-                              alt={project.title}
-                              fill
-                              className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                            />
-                          ) : (
-                            <div className="w-full h-full bg-gradient-to-br from-red-950/40 via-black to-neutral-950 flex flex-col items-center justify-center p-6 text-red-500/60">
-                              <Code2 className="w-12 h-12 mb-2 text-red-500/70" />
-                              <span className="text-xs font-mono uppercase tracking-widest text-red-400/80">Project Preview</span>
-                            </div>
+                              <Globe className="w-3.5 h-3.5 text-red-500 shrink-0" />
+                              <span>LIVE PREVIEW</span>
+                              <ArrowUpRight className="w-3 h-3 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform shrink-0" />
+                            </a>
                           )}
-                          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90" />
                         </div>
-
-                        {/* Content Section */}
-                        <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
-                          <div className="space-y-2">
-                            <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-red-400 transition-colors">
-                              {project.title}
-                            </h3>
-
-                            <p className="text-neutral-300 text-xs sm:text-sm leading-relaxed font-normal">
-                              {project.description}
-                            </p>
-                          </div>
-
-                          {/* Action Links with >44px Touch Targets */}
-                          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-red-500/20 text-xs font-mono">
-                            {project.live_url && (
-                              <a
-                                href={project.live_url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-lg bg-red-950/40 hover:bg-red-900/60 border border-red-500/35 text-red-400 hover:text-red-300 transition-colors group/link font-bold cursor-pointer"
-                              >
-                                <Globe className="w-3.5 h-3.5 text-red-500 shrink-0" />
-                                <span>LIVE PREVIEW</span>
-                                <ArrowUpRight className="w-3 h-3 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform shrink-0" />
-                              </a>
-                            )}
-
-                            {project.github_url && (
-                              <a
-                                href={project.github_url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-lg bg-black hover:bg-neutral-900 border border-neutral-800 hover:border-red-500/40 text-neutral-400 hover:text-white transition-colors cursor-pointer"
-                              >
-                                <GithubIcon className="w-3.5 h-3.5 shrink-0" />
-                                <span>SOURCE CODE</span>
-                              </a>
-                            )}
-                          </div>
-                        </div>
-                      </article>
-                    </ThreeDCard>
-                  ))}
-                </div>
-              )}
+                      </div>
+                    </article>
+                  </ThreeDCard>
+                ))}
+              </div>
             </section>
           </Scroll3DReveal>
 
@@ -380,7 +340,7 @@ export default async function Portfolio() {
               </div>
 
               <a
-                href={`mailto:${profile?.contact_email || "virgilio.guano@example.com"}`}
+                href={`mailto:${profile.contact_email}`}
                 className="w-full sm:w-auto px-8 py-4 min-h-[44px] rounded-2xl bg-gradient-to-r from-red-600 via-red-500 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold text-xs sm:text-sm tracking-wider shadow-[0_0_25px_rgba(239,68,68,0.4)] transition-all flex items-center justify-center gap-3 shrink-0 border border-red-400/40 hover:scale-105 cursor-pointer"
               >
                 <Mail className="w-5 h-5 text-white shrink-0" />
@@ -401,9 +361,9 @@ export default async function Portfolio() {
                 </p>
               </div>
 
-              {/* Social & Contact Buttons with >44px Touch Targets */}
+              {/* Social & Contact Buttons */}
               <div className="flex flex-wrap items-center gap-3">
-                {profile?.github_url && (
+                {profile.github_url && (
                   <a
                     href={profile.github_url}
                     target="_blank"
@@ -415,7 +375,7 @@ export default async function Portfolio() {
                   </a>
                 )}
 
-                {profile?.linkedin_url && (
+                {profile.linkedin_url && (
                   <a
                     href={profile.linkedin_url}
                     target="_blank"
@@ -425,18 +385,6 @@ export default async function Portfolio() {
                   >
                     <LinkedinIcon className="w-5 h-5" />
                   </a>
-                )}
-
-                {isAdmin && (
-                  <BioFormModal
-                    profile={profile}
-                    initialTab="site"
-                    trigger={
-                      <button className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-black border border-red-500/35 text-neutral-400 hover:text-red-400 transition-colors shadow-[0_0_15px_rgba(0,0,0,0.8)] flex items-center justify-center cursor-pointer" title="Site Settings">
-                        <Terminal className="w-5 h-5" />
-                      </button>
-                    }
-                  />
                 )}
               </div>
             </div>
