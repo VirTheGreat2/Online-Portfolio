@@ -268,9 +268,9 @@ export default function Home() {
             </section>
           </Scroll3DReveal>
 
-          <footer id="contact" data-snap-section className="scroll-mt-28 pt-10 sm:pt-16 pb-8 sm:pb-12 border-t border-red-500/30 relative z-20">
-            <div className="rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-12 mb-10 bg-black/95 border border-red-500/35 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 lg:gap-8 shadow-[0_0_30px_rgba(0,0,0,0.8)]">
-              <div className="space-y-3 max-w-2xl">
+          <footer id="contact" data-snap-section className="scroll-mt-28 pt-6 sm:pt-16 pb-3 sm:pb-6 border-t border-red-500/30 relative z-20">
+            <div className="rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-12 mb-6 sm:mb-10 bg-black/95 border border-red-500/35 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 lg:gap-8 shadow-[0_0_30px_rgba(0,0,0,0.8)]">
+              <div className="space-y-2 sm:space-y-3 max-w-2xl">
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">Tell us about your project</h2>
                 <p className="text-neutral-300 text-sm sm:text-base leading-relaxed">
                   Share what you need and we reply within one business day with next steps and a rough timeline.
@@ -285,15 +285,42 @@ export default function Home() {
               </a>
             </div>
 
-            <div className="flex flex-col sm:flex-row justify-between items-start gap-8">
-              <div className="space-y-2.5">
-                <div className="flex items-center gap-3">
-                  <span className="w-9 h-9 rounded-xl overflow-hidden bg-black flex items-center justify-center border border-red-400/40 shrink-0 relative">
-                    <Image src="/logo.jpg" alt={brand.name} fill className="object-cover" sizes="36px" />
-                  </span>
-                  <span className="text-white font-extrabold tracking-tight text-lg">{brand.name}</span>
+            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+              <div className="w-full flex items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-3">
+                    <span className="w-8 h-8 rounded-xl overflow-hidden bg-black flex items-center justify-center border border-red-400/40 shrink-0 relative">
+                      <Image src="/logo.jpg" alt={brand.name} fill className="object-cover" sizes="32px" />
+                    </span>
+                    <span className="text-white font-extrabold tracking-tight text-base">{brand.name}</span>
+                  </div>
+                  <p className="text-neutral-400 text-xs">{brand.descriptor}</p>
                 </div>
-                <p className="text-neutral-400 text-sm">{brand.descriptor}</p>
+
+                <div className="flex items-center gap-2">
+                  {brand.github_url && (
+                    <a
+                      href={brand.github_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-10 h-10 rounded-xl bg-black border border-red-500/35 text-neutral-300 hover:text-red-400 hover:border-red-500/70 transition-all flex items-center justify-center"
+                      aria-label="GitHub"
+                    >
+                      <GithubIcon />
+                    </a>
+                  )}
+                  {brand.linkedin_url && (
+                    <a
+                      href={brand.linkedin_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-10 h-10 rounded-xl bg-black border border-red-500/35 text-neutral-300 hover:text-red-400 hover:border-red-500/70 transition-all flex items-center justify-center"
+                      aria-label="LinkedIn"
+                    >
+                      <LinkedinIcon />
+                    </a>
+                  )}
+                </div>
               </div>
 
               <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-neutral-400" aria-label="Footer">
@@ -303,34 +330,9 @@ export default function Home() {
                   </a>
                 ))}
               </nav>
-
-              <div className="flex items-center gap-3">
-                {brand.github_url && (
-                  <a
-                    href={brand.github_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="w-11 h-11 rounded-xl bg-black border border-red-500/35 text-neutral-300 hover:text-red-400 hover:border-red-500/70 transition-all flex items-center justify-center"
-                    aria-label="GitHub"
-                  >
-                    <GithubIcon />
-                  </a>
-                )}
-                {brand.linkedin_url && (
-                  <a
-                    href={brand.linkedin_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="w-11 h-11 rounded-xl bg-black border border-red-500/35 text-neutral-300 hover:text-red-400 hover:border-red-500/70 transition-all flex items-center justify-center"
-                    aria-label="LinkedIn"
-                  >
-                    <LinkedinIcon />
-                  </a>
-                )}
-              </div>
             </div>
 
-            <p className="mt-8 pt-6 border-t border-neutral-900 text-xs font-mono text-neutral-500">
+            <p className="mt-4 pt-4 border-t border-neutral-900 text-xs font-mono text-neutral-500">
               © {new Date().getFullYear()} {brand.name}. All rights reserved.
             </p>
           </footer>
