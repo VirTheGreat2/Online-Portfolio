@@ -7,6 +7,7 @@ import Scroll3DReveal from "@/components/Scroll3DReveal";
 import CapabilitiesSection from "@/components/CapabilitiesSection";
 import GeometricBackground from "@/components/GeometricBackground";
 import SectionSnap from "@/components/SectionSnap";
+import ProjectsSection from "@/components/ProjectsSection";
 import { brand } from "@/lib/brand";
 import {
   ArrowUpRight,
@@ -80,17 +81,23 @@ const steps = [
 const projects = [
   {
     id: "1",
-    title: "Enterprise Inventory & Operations System",
-    description: "A web-based management system that tracks inventory, manages suppliers, and automates daily workflows with real-time analytics.",
-    category: "Business application",
-    live_url: "https://example.com",
+    title: "Project P.A.W.S. – National University East Ortigas Facility Management System",
+    description: "Developed as a dedicated capstone project by students for National University East Ortigas, Project P.A.W.S. is a comprehensive facility management and campus operations platform designed to streamline how maintenance requests, classroom resources, and campus infrastructure issues are reported, tracked, and resolved.\n\nThe platform bridges the gap between the student body, faculty, and facilities management personnel through an intuitive, role-based digital portal. Students and staff can easily log in with institutional credentials, submit detailed incident or maintenance reports with location specifics, and track the real-time resolution status of their requests. Meanwhile, administrators gain access to centralized monitoring tools, priority queuing, account management directories, and historical audit logs to ensure campus facilities remain safe, clean, and fully operational. Styled in official National University Blue and Gold branding with a warm, accessible interface, Project P.A.W.S. fosters a more responsive, organized, and connected campus community.",
+    category: "Capstone Project / Institutional Web Application",
+    image: "/project_1.png",
+    live_url: "https://project-paws-nueo.vercel.app/",
   },
   {
     id: "2",
-    title: "E-Commerce Storefront & CMS",
-    description: "A high-performance online store with fast product search, integrated checkout, and a simple customer management interface.",
-    category: "Custom website",
-    live_url: "https://example.com",
+    title: "JLAB Fitness Gym Management System (Cainta, Rizal)",
+    description: "Managing a local gym shouldn't feel like drowning in paperwork and spreadsheets. Built specifically for JLAB Fitness Gym right here in Cainta, Rizal, this all-in-one web application is designed to take the chaos out of daily gym operations and turn it into a smooth, profitable business.\n\nBefore this system, tracking memberships, renewals, and daily revenues meant dealing with messy logbooks and missed follow-ups, which inevitably led to lost revenue and frustrated members. This platform transforms how the gym runs by automating the heavy lifting and giving owners and staff total clarity over their business health.\n\nHere is everything this application does to help run the gym effortlessly:\n\n• Real-Time Financial & Business Dashboard: Gives gym owners an instant snapshot of active members, estimated monthly revenue, and annual growth projections. It also highlights memberships expiring within the next 7 days, so staff can reach out for renewals before members drop off.\n• Complete Member Directory & Profile Management: Allows staff to easily add, update, and manage member profiles, contact numbers, join dates, and payment methods (like Cash or GCash). It also tracks member statuses—whether active, expiring, or expired—along with infraction logs and secure admin-controlled ban/unban mechanisms.\n• Flexible Subscription Plans & Custom Pricing Badges: Makes it simple to set up different membership tiers (Standard, Student, VIP, or Daily passes) and apply custom discount badges (such as student discounts) automatically during sign-ups.\n• Proactive Retention & Renewal Hub: Automatically flags members whose subscriptions are nearing expiration or overdue, helping staff run targeted renewal reminders and win-back messages to keep retention rates high.\n• Custom Branding & Automated Operating Schedules: Lets gym management update the gym's branding, set weekly operating hours, and manage special holiday or closed dates. The system automatically cleans up expired dates in the background so the schedule is always up-to-date without manual cleanup.\n• Bulletproof Reliability & Error Protection: Built with smart click-resilience and automatic retry mechanisms so that slow internet connections or double-clicks never result in duplicated payments or failed form submissions.\n• Advanced Security & Anti-Abuse Shield: Protects the business data with automatic admin logouts after periods of inactivity, robust rate-limiting against traffic spikes, and built-in bot protection to keep malicious web scrapers away from the system.\n• Privacy-First Member Portal: Provides a clean, self-service lookup where members can check their status securely without exposing the entire gym directory to the public.\n• Guided App Tour: Includes a smooth, responsive interactive walkthrough that helps new front-desk staff learn the system instantly on any phone, tablet, or desktop screen.\n\nBy combining practical day-to-day member tracking with automated revenue insights and rock-solid security, this platform helps JLAB Fitness Gym save hours of administrative time, eliminate revenue loss, and deliver a top-tier experience to the fitness community in Cainta, Rizal.",
+    category: "Business Web Application",
+    images: [
+      { src: "/project_2_a.png", label: "log in/sign up page" },
+      { src: "/project_2_b.png", label: "admin interface" },
+      { src: "/project_3_c.png", label: "user/gym member interface" },
+    ],
+    live_url: "https://jlab-fitness-gym.vercel.app/",
   },
   {
     id: "3",
@@ -204,35 +211,7 @@ export default function Home() {
           <Scroll3DReveal direction="up">
             <section id="work" data-snap-section className="scroll-mt-28 space-y-8 relative z-10 max-md:min-h-[85vh] max-md:flex max-md:flex-col max-md:justify-center">
               <SectionHeading title="Selected work" text="Recent systems and websites delivered for business clients." />
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
-                {projects.map((p) => (
-                  <ThreeDCard key={p.id} className="h-full">
-                    <article className="h-full rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col border border-red-500/30 bg-black/90 hover:shadow-[0_0_30px_rgba(239,68,68,0.25)] transition-shadow">
-                      <div className="aspect-video bg-gradient-to-br from-red-950/40 via-black to-neutral-950 flex flex-col items-center justify-center border-b border-red-500/25">
-                        <Code2 className="w-10 h-10 text-red-500/70 mb-2" />
-                        <span className="text-xs text-red-400/80">{p.category}</span>
-                      </div>
-                      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
-                        <div className="space-y-2">
-                          <h3 className="text-lg sm:text-xl font-bold text-white">{p.title}</h3>
-                          <p className="text-neutral-300 text-sm leading-relaxed">{p.description}</p>
-                        </div>
-                        {p.live_url && (
-                          <a
-                            href={p.live_url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-400 hover:text-red-300 transition-colors min-h-[44px]"
-                          >
-                            View live site
-                            <ArrowUpRight className="w-4 h-4 shrink-0" />
-                          </a>
-                        )}
-                      </div>
-                    </article>
-                  </ThreeDCard>
-                ))}
-              </div>
+              <ProjectsSection projects={projects} />
             </section>
           </Scroll3DReveal>
 
