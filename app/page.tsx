@@ -8,6 +8,8 @@ import CapabilitiesSection from "@/components/CapabilitiesSection";
 import GeometricBackground from "@/components/GeometricBackground";
 import SectionSnap from "@/components/SectionSnap";
 import ProjectsSection from "@/components/ProjectsSection";
+import SocialLinks from "@/components/SocialLinks";
+import EmailButton from "@/components/EmailButton";
 import { brand } from "@/lib/brand";
 import {
   ArrowUpRight,
@@ -21,25 +23,6 @@ import {
   Workflow,
 } from "lucide-react";
 
-function GithubIcon({ className = "w-5 h-5" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-      <path d="M9 18c-4.51 2-5-2-7-2" />
-    </svg>
-  );
-}
-
-function LinkedinIcon({ className = "w-5 h-5" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
-
 function SectionHeading({ title, text }: { title: string; text?: string }) {
   return (
     <div className="max-w-2xl space-y-3">
@@ -48,8 +31,6 @@ function SectionHeading({ title, text }: { title: string; text?: string }) {
     </div>
   );
 }
-
-export const revalidate = 0;
 
 const nav = [
   { label: "Services", href: "#services" },
@@ -90,7 +71,7 @@ const projects = [
   {
     id: "2",
     title: "JLAB Fitness Gym Management System (Cainta, Rizal)",
-    description: "Managing a local gym shouldn't feel like drowning in paperwork and spreadsheets. Built specifically for JLAB Fitness Gym right here in Cainta, Rizal, this all-in-one web application is designed to take the chaos out of daily gym operations and turn it into a smooth, profitable business.\n\nBefore this system, tracking memberships, renewals, and daily revenues meant dealing with messy logbooks and missed follow-ups, which inevitably led to lost revenue and frustrated members. This platform transforms how the gym runs by automating the heavy lifting and giving owners and staff total clarity over their business health.\n\nHere is everything this application does to help run the gym effortlessly:\n\n• Real-Time Financial & Business Dashboard: Gives gym owners an instant snapshot of active members, estimated monthly revenue, and annual growth projections. It also highlights memberships expiring within the next 7 days, so staff can reach out for renewals before members drop off.\n• Complete Member Directory & Profile Management: Allows staff to easily add, update, and manage member profiles, contact numbers, join dates, and payment methods (like Cash or GCash). It also tracks member statuses—whether active, expiring, or expired—along with infraction logs and secure admin-controlled ban/unban mechanisms.\n• Flexible Subscription Plans & Custom Pricing Badges: Makes it simple to set up different membership tiers (Standard, Student, VIP, or Daily passes) and apply custom discount badges (such as student discounts) automatically during sign-ups.\n• Proactive Retention & Renewal Hub: Automatically flags members whose subscriptions are nearing expiration or overdue, helping staff run targeted renewal reminders and win-back messages to keep retention rates high.\n• Custom Branding & Automated Operating Schedules: Lets gym management update the gym's branding, set weekly operating hours, and manage special holiday or closed dates. The system automatically cleans up expired dates in the background so the schedule is always up-to-date without manual cleanup.\n• Bulletproof Reliability & Error Protection: Built with smart click-resilience and automatic retry mechanisms so that slow internet connections or double-clicks never result in duplicated payments or failed form submissions.\n• Advanced Security & Anti-Abuse Shield: Protects the business data with automatic admin logouts after periods of inactivity, robust rate-limiting against traffic spikes, and built-in bot protection to keep malicious web scrapers away from the system.\n• Privacy-First Member Portal: Provides a clean, self-service lookup where members can check their status securely without exposing the entire gym directory to the public.\n• Guided App Tour: Includes a smooth, responsive interactive walkthrough that helps new front-desk staff learn the system instantly on any phone, tablet, or desktop screen.\n\nBy combining practical day-to-day member tracking with automated revenue insights and rock-solid security, this platform helps JLAB Fitness Gym save hours of administrative time, eliminate revenue loss, and deliver a top-tier experience to the fitness community in Cainta, Rizal.",
+    description: "Managing a local gym shouldn't feel like drowning in paperwork and spreadsheets. Built specifically for JLAB Fitness Gym right here in Cainta, Rizal, this all-in-one web application is designed to take the chaos out of daily gym operations and turn it into a smooth, profitable business.\n\nBefore this system, tracking memberships, renewals, and daily revenues meant dealing with messy logbooks and missed follow-ups, which inevitably led to lost revenue and frustrated members. This platform transforms how the gym runs by automating the heavy lifting and giving owners and staff total clarity over their business health.\n\nHere is everything this application does to help run the gym effortlessly:\n\n• Real-Time Financial & Business Dashboard: Gives gym owners an instant snapshot of active members, estimated monthly revenue, and annual growth projections. It also highlights memberships expiring within the next 7 days, so staff can reach out for renewals before members drop off.\n• Complete Member Directory & Profile Management: Allows staff to easily add, update, and manage member profiles, contact numbers, join dates, and payment methods (like Cash or GCash). It also tracks member statuses—whether active, expiring, or expired—along with infraction logs and secure admin-controlled ban/unban mechanisms.\n• Flexible Subscription Plans & Custom Pricing Badges: Makes it simple to set up different membership tiers (Standard, Student, VIP, or Daily passes) and apply custom discount badges (such as student discounts) automatically during sign-ups.\n• Proactive Retention & Renewal Hub: Automatically flags members whose subscriptions are nearing expiration or overdue, helping staff run targeted renewal reminders and win-back messages to keep retention rates high.\n• Custom Branding & Automated Operating Schedules: Lets gym management update the gym's branding, set weekly operating hours, and manage special holiday or closed dates. The system automatically cle...",
     category: "Business Web Application",
     images: [
       { src: "/project_2_a.png", label: "log in/sign up page" },
@@ -101,10 +82,9 @@ const projects = [
   },
   {
     id: "3",
-    title: "Workflow Automation Dashboard",
-    description: "A business dashboard that streamlines repetitive admin tasks, generates client reports, and centralizes communications.",
-    category: "Business automation",
-    live_url: "https://example.com",
+    title: "Coming Soon",
+    description: "New project under development. Stay tuned.",
+    category: "Upcoming",
   },
 ];
 
@@ -130,7 +110,7 @@ export default function Home() {
             </span>
             <span className="text-white font-extrabold tracking-tight text-lg">{brand.name}</span>
           </Link>
-          <nav className="hidden md:flex items-center gap-8 text-sm text-neutral-300" aria-label="Main">
+          <nav className="hidden md:flex items-center gap-8 text-sm text-neutral-300 absolute left-1/2 -translate-x-1/2" aria-label="Main">
             {nav.map((item) => (
               <a key={item.href} href={item.href} className="hover:text-white transition-colors">
                 {item.label}
@@ -210,14 +190,14 @@ export default function Home() {
 
           <Scroll3DReveal direction="up">
             <section id="work" data-snap-section className="scroll-mt-28 space-y-8 relative z-10 max-md:min-h-[85vh] max-md:flex max-md:flex-col max-md:justify-center">
-              <SectionHeading title="Selected work" text="Recent systems and websites delivered for business clients." />
+              <SectionHeading title="Selected Works" text="Recent systems and websites delivered for business clients." />
               <ProjectsSection projects={projects} />
             </section>
           </Scroll3DReveal>
 
           <Scroll3DReveal direction="up">
             <section id="process" data-snap-section className="scroll-mt-28 space-y-8 relative z-10 max-md:min-h-[85vh] max-md:flex max-md:flex-col max-md:justify-center">
-              <SectionHeading title="How a project runs" text="A simple, predictable process so you always know what happens next." />
+              <SectionHeading title="How a project runs?" text="A simple, predictable process so you always know what happens next." />
               <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {steps.map((s, i) => (
                   <li key={s.title} className="p-5 rounded-2xl bg-black/90 border border-red-500/25">
@@ -232,7 +212,7 @@ export default function Home() {
 
           <Scroll3DReveal direction="up">
             <section id="faq" data-snap-section className="scroll-mt-28 max-w-3xl mx-auto w-full space-y-8 relative z-10 max-md:min-h-[85vh] max-md:flex max-md:flex-col max-md:justify-center">
-              <SectionHeading title="Common questions" />
+              <SectionHeading title="Common Question" />
               <div className="divide-y divide-red-500/20 border-y border-red-500/20">
                 {faqs.map((f) => (
                   <details key={f.q} className="group py-5">
@@ -255,60 +235,31 @@ export default function Home() {
                   Share what you need and we reply within one business day with next steps and a rough timeline.
                 </p>
               </div>
-              <a
-                href={`mailto:${brand.email}?subject=${encodeURIComponent("New project inquiry")}`}
-                className="w-full lg:w-auto px-8 py-4 min-h-[44px] rounded-2xl bg-gradient-to-r from-red-600 via-red-500 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold text-sm shadow-[0_0_25px_rgba(239,68,68,0.4)] transition-all flex items-center justify-center gap-3 shrink-0 border border-red-400/40"
-              >
-                <Mail className="w-5 h-5 shrink-0" />
-                <span>Email {brand.name}</span>
-              </a>
+              <EmailButton />
             </div>
 
-            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
-              <div className="w-full flex items-center justify-between gap-4">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-xl overflow-hidden bg-black flex items-center justify-center border border-red-400/40 shrink-0 relative">
-                      <Image src="/logo.jpg" alt={brand.name} fill className="object-cover" sizes="32px" />
-                    </span>
-                    <span className="text-white font-extrabold tracking-tight text-base">{brand.name}</span>
-                  </div>
-                  <p className="text-neutral-400 text-xs">{brand.descriptor}</p>
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+              <div className="space-y-1">
+                <div className="flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-xl overflow-hidden bg-black flex items-center justify-center border border-red-400/40 shrink-0 relative">
+                    <Image src="/logo.jpg" alt={brand.name} fill className="object-cover" sizes="32px" />
+                  </span>
+                  <span className="text-white font-extrabold tracking-tight text-base">{brand.name}</span>
                 </div>
-
-                <div className="flex items-center gap-2">
-                  {brand.github_url && (
-                    <a
-                      href={brand.github_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-10 h-10 rounded-xl bg-black border border-red-500/35 text-neutral-300 hover:text-red-400 hover:border-red-500/70 transition-all flex items-center justify-center"
-                      aria-label="GitHub"
-                    >
-                      <GithubIcon />
-                    </a>
-                  )}
-                  {brand.linkedin_url && (
-                    <a
-                      href={brand.linkedin_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-10 h-10 rounded-xl bg-black border border-red-500/35 text-neutral-300 hover:text-red-400 hover:border-red-500/70 transition-all flex items-center justify-center"
-                      aria-label="LinkedIn"
-                    >
-                      <LinkedinIcon />
-                    </a>
-                  )}
-                </div>
+                <p className="text-neutral-400 text-xs">{brand.descriptor}</p>
               </div>
 
-              <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-neutral-400" aria-label="Footer">
-                {nav.map((item) => (
-                  <a key={item.href} href={item.href} className="hover:text-white transition-colors">
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
+              <div className="flex flex-nowrap items-center gap-4 sm:gap-6 shrink-0 overflow-x-auto max-w-full pb-1">
+                <SocialLinks />
+
+                <nav className="flex flex-nowrap items-center gap-4 sm:gap-6 text-sm text-neutral-400 shrink-0" aria-label="Footer">
+                  {nav.map((item) => (
+                    <a key={item.href} href={item.href} className="hover:text-white transition-colors whitespace-nowrap shrink-0">
+                      {item.label}
+                    </a>
+                  ))}
+                </nav>
+              </div>
             </div>
 
             <p className="mt-4 pt-4 border-t border-neutral-900 text-xs font-mono text-neutral-500">

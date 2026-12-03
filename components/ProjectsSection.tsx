@@ -80,7 +80,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                   <div className="aspect-video bg-gradient-to-br from-red-950/40 via-black to-neutral-950 flex flex-col items-center justify-center border-b border-red-500/25 relative overflow-hidden">
                     {thumb ? (
                       <>
-                        <Image src={thumb.src} alt={p.title} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <Image src={thumb.src} alt={p.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                         <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-xs text-red-400 border border-red-500/30">
                           {p.category}
@@ -149,6 +149,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                         src={activeImages[currentImageIndex].src}
                         alt={activeImages[currentImageIndex].label}
                         fill
+                        sizes="(max-width: 768px) 100vw, 700px"
                         className="object-cover transition-all duration-300"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
